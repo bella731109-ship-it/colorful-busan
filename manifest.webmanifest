@@ -1,0 +1,43 @@
+{
+    "background_color": "#E7F3FF",
+    "categories": [
+        "travel"
+    ],
+    "description": "2027/1/15–1/19 釜山五天四夜：每日行程、集合時間、三家分帳與小小探險家集章。",
+    "dir": "ltr",
+    "display": "standalone",
+    "icons": [
+        {
+            "purpose": "any",
+            "sizes": "192x192",
+            "src": "icon-192.png",
+            "type": "image/png"
+        },
+        {
+            "purpose": "any",
+            "sizes": "512x512",
+            "src": "icon-512.png",
+            "type": "image/png"
+        },
+        {
+            "purpose": "maskable",
+            "sizes": "512x512",
+            "src": "maskable-512.png",
+            "type": "image/png"
+        },
+        {
+            "purpose": "any",
+            "sizes": "180x180",
+            "src": "apple-touch-icon.png",
+            "type": "image/png"
+        }
+    ],
+    "id": "./index.html",
+    "lang": "zh-Hant",
+    "name": "釜山大冒險",
+    "orientation": "portrait",
+    "scope": "./",
+    "short_name": "釜山大冒險",
+    "start_url": "./index.html",
+    "theme_color": "#FF7D9C"
+}
