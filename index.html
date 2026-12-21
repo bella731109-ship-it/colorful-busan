@@ -768,7 +768,7 @@ const LIFF_ID = "2013272535-xHO4eu1N"; /* ← 把 LIFF ID 貼在這對引號中�
   }
   function defaultState(){
     const state = {
-      families: ["家庭一","家庭二","家庭三"],
+      families: ["嘟嘟家","芮芮家","肉包家"],
       rate: 43,
       expenses: [],
       stamps: MISSIONS.map(function(){ return false; }),
@@ -3700,6 +3700,30 @@ _createStaticVNode("<h2 class=\"sec-title\"><span class=\"badge\" style=\"backgr
         .catch(function () { /* 註冊失敗不影響 App 使用（例如預覽環境不支援） */ });
     });
   }
+</script>
+<style>
+button[data-tab="stamp"]{display:none!important}
+button[data-tab="settings"]{display:none!important}
+body.show-settings button[data-tab="settings"]{display:flex!important}
+</style>
+<script>
+(function(){
+ var names={"家庭一":"嘟嘟家","家庭二":"芮芮家","家庭三":"肉包家"};
+ function rename(root){
+   var w=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT);
+   var n; while(n=w.nextNode()){ var v=n.nodeValue; for(var k in names){ if(v.indexOf(k)>=0) v=v.split(k).join(names[k]); } if(v!==n.nodeValue)n.nodeValue=v; }
+ }
+ var clicks=0,timer=null;
+ document.addEventListener('click',function(e){
+   var t=e.target.closest('h1,.hero-title,.app-title,header');
+   if(t && t.textContent.indexOf('釜山大冒險')>=0){
+     clicks++; clearTimeout(timer); timer=setTimeout(function(){clicks=0},2000);
+     if(clicks>=5){ document.body.classList.add('show-settings'); clicks=0; }
+   }
+ },true);
+ new MutationObserver(function(){rename(document.body)}).observe(document.body,{childList:true,subtree:true});
+ document.querySelectorAll('input').forEach(function(i){if(names[i.value])i.value=names[i.value]}); rename(document.body);
+})();
 </script>
 </body>
 </html>
