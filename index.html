@@ -2,6 +2,13 @@
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>釜山大冒險 2027</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="釜山大冒險">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#FFF6EC">
+<link rel="apple-touch-icon" sizes="512x512" href="icon.png">
+<link rel="icon" type="image/png" href="icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -202,6 +209,9 @@ const DAYS = [
  {time:"17:45",t:"回住宿入住",nav:"부산 중구 중구로5번길 14",
   desc:"A 案 Raviens 16:00 後密碼自助入住（無櫃檯）；若改 B 案整棟，入住方式再更新。",
   how:"纜車站搭計程車回南浦約 10–15 分鐘。"},
+ {time:"18:15 左右",t:"領 Korea Grand Sale 優惠券包",tag:"免費・帶護照",nav:"광복로 분수광장",food:"남포동 맛집",
+  desc:"南浦站 7 號出口外、光復路噴泉廣場的釜山歡迎中心，帶護照領外國旅客優惠券組合包。活動到 2/13，每天 12:00–20:00；領完看哪些店能用，再去逛街吃晚餐。",
+  how:"從住宿往光復路步行約 10 分鐘；或從 BIFF 廣場沿光復路走約 5–8 分鐘，到南浦站 7 號出口外的噴泉廣場攤位。"},
  {time:"晚上",t:"BIFF 廣場 + 國際市場晚餐逛逛",nav:"국제시장",food:"남포동 맛집",
   desc:"住宿走路就到，第一晚輕鬆吃、早點休息。",
   how:"從札嘎其站往 BIFF 廣場步行約 5 分鐘，國際市場就在旁邊。"}]},
@@ -554,6 +564,19 @@ function wxCard(day){
    '<div class="note">• '+esc(day.outfitNote)+"</div></div>";
 }
 function dayStops(i){
+  /* One-time: add the Korea Grand Sale coupon stop to a Day 1 itinerary
+     that was copied to local/cloud storage before this stop existed. */
+  if(i===0 && !state.couponStopAdded &&
+     Array.isArray(state.jejuDays) && Array.isArray(state.jejuDays[0])){
+    var d0=state.jejuDays[0], has=false, at=d0.length;
+    for(var k=0;k<d0.length;k++){
+      if(d0[k].t && d0[k].t.indexOf("Korea Grand Sale")>=0) has=true;
+      if(at===d0.length && d0[k].t && d0[k].t.indexOf("BIFF")>=0) at=k;
+    }
+    if(!has) d0.splice(at,0,Object.assign({},DAYS[0].stops.filter(function(s){
+      return s.t.indexOf("Korea Grand Sale")>=0; })[0]));
+    state.couponStopAdded=true; saveLocal();
+  }
   if(Array.isArray(state.jejuDays) && Array.isArray(state.jejuDays[i]))
     return state.jejuDays[i];
   return DAYS[i].stops;
